@@ -47,7 +47,9 @@ def test_merchant_ignores_case_punctuation_and_word_order():
 
 
 def test_compare_marks_each_field():
-    receipt = {"merchant": "LONG WALK COFFEE", "date": "2026-10-06", "items": [{}, {}, {}],
+    items = [{"name": n, "quantity": 1, "unit_price": x, "line_total": x}
+             for n, x in (("Latte 12oz", 4.75), ("Croissant", 3.50), ("Americano", 3.25))]
+    receipt = {"merchant": "LONG WALK COFFEE", "date": "2026-10-06", "items": items,
                "subtotal": 11.50, "discount": 1.15, "tax": 0.66, "total": 11.01}
     want = {"merchant": "Long Walk Coffee", "date": "2026-10-06", "items": 3, "total": 11.01}
     assert all(ok for ok, _, _ in compare(receipt, want).values())

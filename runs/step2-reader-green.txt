@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0 -- ~/cpsc415/cpsc415-week05/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: ~/cpsc415/cpsc415-week05
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 25 items
+
+tests/test_checker.py::test_correct_receipt_has_no_problems PASSED       [  4%]
+tests/test_checker.py::test_wrong_total_is_reported_with_discrepancy PASSED [  8%]
+tests/test_checker.py::test_items_not_adding_to_subtotal_is_reported PASSED [ 12%]
+tests/test_checker.py::test_wrong_line_total_is_reported PASSED          [ 16%]
+tests/test_checker.py::test_quantity_times_unit_price_is_checked PASSED  [ 20%]
+tests/test_checker.py::test_discount_is_subtracted PASSED                [ 24%]
+tests/test_checker.py::test_negative_discount_is_reported_not_flipped PASSED [ 28%]
+tests/test_checker.py::test_no_subtotal_or_tax_still_checks PASSED       [ 32%]
+tests/test_checker.py::test_rounding_within_a_cent_is_not_a_problem PASSED [ 36%]
+tests/test_checker.py::test_checker_does_not_change_the_receipt PASSED   [ 40%]
+tests/test_reader.py::test_clean_json_is_parsed PASSED                   [ 44%]
+tests/test_reader.py::test_json_inside_prose_is_taken_out PASSED         [ 48%]
+tests/test_reader.py::test_json_in_a_code_fence_is_taken_out PASSED      [ 52%]
+tests/test_reader.py::test_reply_that_is_not_json_is_a_failed_read PASSED [ 56%]
+tests/test_reader.py::test_broken_json_is_a_failed_read PASSED           [ 60%]
+tests/test_reader.py::test_empty_reply_is_a_failed_read PASSED           [ 64%]
+tests/test_reader.py::test_missing_total_is_a_failed_read PASSED         [ 68%]
+tests/test_reader.py::test_total_that_is_not_a_number_is_a_failed_read PASSED [ 72%]
+tests/test_reader.py::test_null_date_is_kept_as_none PASSED              [ 76%]
+tests/test_reader.py::test_png_becomes_a_data_url_with_the_exact_bytes PASSED [ 80%]
+tests/test_reader.py::test_jpeg_gets_the_jpeg_type PASSED                [ 84%]
+tests/test_reader.py::test_instructions_cover_discount_sign_and_missing_year PASSED [ 88%]
+tests/test_reader.py::test_mimo_gets_reasoning_off PASSED                [ 92%]
+tests/test_reader.py::test_minimax_keeps_reasoning_on PASSED             [ 96%]
+tests/test_reader.py::test_chat_reasoning_overrides_the_table PASSED     [100%]
+
+============================== 25 passed in 0.05s ==============================

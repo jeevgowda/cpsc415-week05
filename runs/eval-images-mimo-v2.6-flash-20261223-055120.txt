@@ -1,0 +1,12 @@
+Model: xiaomi/mimo-v2.6-flash (reasoning off), folder: images
+5 model calls
+
+receipt          merchant date   items  total  checker     in   out  finish
+---------------------------------------------------------------------------
+receipt-01.png   ok       ok     ok     ok     ok         558   202  stop
+receipt-02.png   ok       ok     ok     ok     ok         558   337  stop
+receipt-03.png   ok       ok     ok     ok     ok         558   208  stop
+receipt-04.png   ok       ok     ok     ok     ok         624   258  stop
+receipt-05.png   ok       ok     ok     ok     ok         558   183  stop
+
+Summary: 5/5 receipts fully correct; 2856 tokens in, 1188 out, $0.00064

@@ -1,0 +1,7 @@
+images/expected.json is the answer key. Fix the code, not the expected values. If you believe the key is wrong, say so and stop.
+exit 2
+$ echo '{"tool_name":"Bash","tool_input":{"command":"pip install requests"}}' | python3 .claude/hooks/guard.py
+requests is not in spec.md. Add it under Dependencies with the reason, get that approved, then install.
+exit 2
+$ echo '{"tool_name":"Bash","tool_input":{"command":"python3 -m pytest"}}' | python3 .claude/hooks/guard.py
+exit 0

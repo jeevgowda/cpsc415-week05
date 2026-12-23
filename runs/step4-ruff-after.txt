@@ -1,0 +1,10 @@
+$ chmod 644 .claude/hooks/guard.py   # EXE002
+$ ruff check .
+PIE810 Call `startswith` once with a `tuple`
+Found 1 error.
+
+$ pytest (no key)
+======================== 30 passed, 25 skipped in 0.05s ========================
+$ hook echo test
+images/expected.json is the answer key. Fix the code, not the expected values. If you believe the key is wrong, say so and stop.
+exit 2

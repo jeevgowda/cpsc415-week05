@@ -1,0 +1,12 @@
+Model: minimax/minimax-m3 (reasoning on), folder: images
+5 model calls
+
+receipt          merchant date   items  total  checker     in   out  finish
+---------------------------------------------------------------------------
+receipt-01.png   ok       ok     ok     ok     ok         873   247  stop
+receipt-02.png   ok       ok     ok     ok     ok         873   524  stop
+receipt-03.png   ok       ok     ok     ok     ok         873   337  stop
+receipt-04.png   ok       ok     ok     ok     ok         921   531  stop
+receipt-05.png   ok       ok     ok     ok     ok         873   292  stop
+
+Summary: 5/5 receipts fully correct; 4413 tokens in, 1931 out, $0.00285

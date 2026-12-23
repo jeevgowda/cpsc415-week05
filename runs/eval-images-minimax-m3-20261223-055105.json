@@ -1,0 +1,446 @@
+[
+  {
+    "image": "receipt-01.png",
+    "model": "minimax/minimax-m3",
+    "receipt": {
+      "merchant": "MATHER DINING HALL",
+      "date": "2026-10-02",
+      "items": [
+        {
+          "name": "Chicken wrap",
+          "quantity": 1,
+          "unit_price": 7.49,
+          "line_total": 7.49
+        },
+        {
+          "name": "Side salad",
+          "quantity": 1,
+          "unit_price": 3.25,
+          "line_total": 3.25
+        },
+        {
+          "name": "Iced tea",
+          "quantity": 1,
+          "unit_price": 2.1,
+          "line_total": 2.1
+        }
+      ],
+      "subtotal": 12.84,
+      "discount": null,
+      "tax": 0.82,
+      "total": 13.66
+    },
+    "fields": {
+      "merchant": [
+        true,
+        "MATHER DINING HALL",
+        "Mather Dining Hall"
+      ],
+      "date": [
+        true,
+        "2026-10-02",
+        "2026-10-02"
+      ],
+      "items": [
+        true,
+        3,
+        3
+      ],
+      "total": [
+        true,
+        13.66,
+        13.66
+      ],
+      "checker": [
+        true,
+        [],
+        []
+      ]
+    },
+    "error": null,
+    "usage": {
+      "prompt_tokens": 873,
+      "completion_tokens": 247,
+      "total_tokens": 1120,
+      "cost": 0.00043791,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00043791,
+        "upstream_inference_prompt_cost": 0.00020079,
+        "upstream_inference_completions_cost": 0.00023712
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 96,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "image": "receipt-02.png",
+    "model": "minimax/minimax-m3",
+    "receipt": {
+      "merchant": "TRINITY BOOKSTORE",
+      "date": "2026-09-29",
+      "items": [
+        {
+          "name": "Blue book",
+          "quantity": 2,
+          "unit_price": 1.25,
+          "line_total": 2.5
+        },
+        {
+          "name": "Notebook 80pg",
+          "quantity": 1,
+          "unit_price": 4.99,
+          "line_total": 4.99
+        },
+        {
+          "name": "Gel pen",
+          "quantity": 3,
+          "unit_price": 0.89,
+          "line_total": 2.67
+        },
+        {
+          "name": "Hoodie navy L",
+          "quantity": 1,
+          "unit_price": 44.0,
+          "line_total": 44.0
+        },
+        {
+          "name": "USB-C cable 1m",
+          "quantity": 1,
+          "unit_price": 12.99,
+          "line_total": 12.99
+        },
+        {
+          "name": "Highlighter",
+          "quantity": 1,
+          "unit_price": 1.49,
+          "line_total": 1.49
+        }
+      ],
+      "subtotal": 68.64,
+      "discount": null,
+      "tax": 4.36,
+      "total": 73.0
+    },
+    "fields": {
+      "merchant": [
+        true,
+        "TRINITY BOOKSTORE",
+        "Trinity Bookstore"
+      ],
+      "date": [
+        true,
+        "2026-09-29",
+        "2026-09-29"
+      ],
+      "items": [
+        true,
+        6,
+        6
+      ],
+      "total": [
+        true,
+        73.0,
+        73.0
+      ],
+      "checker": [
+        true,
+        [],
+        []
+      ]
+    },
+    "error": null,
+    "usage": {
+      "prompt_tokens": 873,
+      "completion_tokens": 524,
+      "total_tokens": 1397,
+      "cost": 0.00070383,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00070383,
+        "upstream_inference_prompt_cost": 0.00020079,
+        "upstream_inference_completions_cost": 0.00050304
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 250,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "image": "receipt-03.png",
+    "model": "minimax/minimax-m3",
+    "receipt": {
+      "merchant": "LONG WALK COFFEE",
+      "date": "2026-10-06",
+      "items": [
+        {
+          "name": "Latte 12oz",
+          "quantity": 1,
+          "unit_price": 4.75,
+          "line_total": 4.75
+        },
+        {
+          "name": "Croissant",
+          "quantity": 1,
+          "unit_price": 3.5,
+          "line_total": 3.5
+        },
+        {
+          "name": "Americano",
+          "quantity": 1,
+          "unit_price": 3.25,
+          "line_total": 3.25
+        }
+      ],
+      "subtotal": 11.5,
+      "discount": 1.15,
+      "tax": 0.66,
+      "total": 11.01
+    },
+    "fields": {
+      "merchant": [
+        true,
+        "LONG WALK COFFEE",
+        "Long Walk Coffee"
+      ],
+      "date": [
+        true,
+        "2026-10-06",
+        "2026-10-06"
+      ],
+      "items": [
+        true,
+        3,
+        3
+      ],
+      "total": [
+        true,
+        11.01,
+        11.01
+      ],
+      "checker": [
+        true,
+        [],
+        []
+      ]
+    },
+    "error": null,
+    "usage": {
+      "prompt_tokens": 873,
+      "completion_tokens": 337,
+      "total_tokens": 1210,
+      "cost": 0.00052431,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00052431,
+        "upstream_inference_prompt_cost": 0.00020079,
+        "upstream_inference_completions_cost": 0.00032352
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 161,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "image": "receipt-04.png",
+    "model": "minimax/minimax-m3",
+    "receipt": {
+      "merchant": "HARTFORD HARDWARE",
+      "date": "2026-10-04",
+      "items": [
+        {
+          "name": "Duct tape",
+          "quantity": 1,
+          "unit_price": 6.49,
+          "line_total": 6.49
+        },
+        {
+          "name": "Picture hooks 10ct",
+          "quantity": 1,
+          "unit_price": 3.99,
+          "line_total": 3.99
+        },
+        {
+          "name": "Ext cord 15ft",
+          "quantity": 1,
+          "unit_price": 11.25,
+          "line_total": 11.25
+        },
+        {
+          "name": "AA batteries 8pk",
+          "quantity": 1,
+          "unit_price": 9.79,
+          "line_total": 9.79
+        }
+      ],
+      "subtotal": 31.52,
+      "discount": null,
+      "tax": 2.0,
+      "total": 33.52
+    },
+    "fields": {
+      "merchant": [
+        true,
+        "HARTFORD HARDWARE",
+        "Hartford Hardware"
+      ],
+      "date": [
+        true,
+        "2026-10-04",
+        "2026-10-04"
+      ],
+      "items": [
+        true,
+        4,
+        4
+      ],
+      "total": [
+        true,
+        33.52,
+        33.52
+      ],
+      "checker": [
+        true,
+        [],
+        []
+      ]
+    },
+    "error": null,
+    "usage": {
+      "prompt_tokens": 921,
+      "completion_tokens": 531,
+      "total_tokens": 1452,
+      "cost": 0.00072159,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00072159,
+        "upstream_inference_prompt_cost": 0.00021183,
+        "upstream_inference_completions_cost": 0.00050976
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 321,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "image": "receipt-05.png",
+    "model": "minimax/minimax-m3",
+    "receipt": {
+      "merchant": "Bake Sale - CS Club",
+      "date": null,
+      "items": [
+        {
+          "name": "Brownie",
+          "quantity": 1,
+          "unit_price": 2.0,
+          "line_total": 2.0
+        },
+        {
+          "name": "Cookies",
+          "quantity": 3,
+          "unit_price": 1.0,
+          "line_total": 3.0
+        },
+        {
+          "name": "Lemonade",
+          "quantity": 1,
+          "unit_price": 1.5,
+          "line_total": 1.5
+        }
+      ],
+      "subtotal": null,
+      "discount": null,
+      "tax": null,
+      "total": 6.5
+    },
+    "fields": {
+      "merchant": [
+        true,
+        "Bake Sale - CS Club",
+        "CS Club Bake Sale"
+      ],
+      "date": [
+        true,
+        null,
+        null
+      ],
+      "items": [
+        true,
+        3,
+        3
+      ],
+      "total": [
+        true,
+        6.5,
+        6.5
+      ],
+      "checker": [
+        true,
+        [],
+        []
+      ]
+    },
+    "error": null,
+    "usage": {
+      "prompt_tokens": 873,
+      "completion_tokens": 292,
+      "total_tokens": 1165,
+      "cost": 0.00045807,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.00045807,
+        "upstream_inference_prompt_cost": 0.00017775,
+        "upstream_inference_completions_cost": 0.00028032
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 137,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "finish_reason": "stop"
+  }
+]

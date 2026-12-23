@@ -1,0 +1,24 @@
+EXE002 The file is executable but no shebang is present
+--> .claude/hooks/guard.py:1:1
+
+PIE810 Call `startswith` once with a `tuple`
+  --> .claude/hooks/guard.py:28:12
+   |
+26 |     out = []
+27 |     for tok in args.split():
+28 |         if tok.startswith("-") or tok.startswith(".") or "/" in tok or tok.endswith(".txt"):
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+29 |             continue
+30 |         out.append(re.split(r"[\[<>=!~@]", tok)[0].lower())
+   |
+help: Merge into a single `startswith` call
+   |
+27 |     for tok in args.split():
+   -         if tok.startswith("-") or tok.startswith(".") or "/" in tok or tok.endswith(".txt"):
+28 +         if tok.startswith(("-", ".")) or "/" in tok or tok.endswith(".txt"):
+29 |             continue
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 2 errors.
+1 unsafe fix available with `--fix --unsafe-fixes`.

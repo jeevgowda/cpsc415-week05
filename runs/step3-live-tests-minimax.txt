@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0 -- ~/cpsc415/cpsc415-week05/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: ~/cpsc415/cpsc415-week05
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 55 items / 30 deselected / 25 selected
+
+tests/test_eval.py::test_total[receipt-01.png] PASSED                    [  4%]
+tests/test_eval.py::test_total[receipt-02.png] PASSED                    [  8%]
+tests/test_eval.py::test_total[receipt-03.png] PASSED                    [ 12%]
+tests/test_eval.py::test_total[receipt-04.png] PASSED                    [ 16%]
+tests/test_eval.py::test_total[receipt-05.png] PASSED                    [ 20%]
+tests/test_eval.py::test_items[receipt-01.png] PASSED                    [ 24%]
+tests/test_eval.py::test_items[receipt-02.png] PASSED                    [ 28%]
+tests/test_eval.py::test_items[receipt-03.png] PASSED                    [ 32%]
+tests/test_eval.py::test_items[receipt-04.png] PASSED                    [ 36%]
+tests/test_eval.py::test_items[receipt-05.png] PASSED                    [ 40%]
+tests/test_eval.py::test_merchant[receipt-01.png] PASSED                 [ 44%]
+tests/test_eval.py::test_merchant[receipt-02.png] PASSED                 [ 48%]
+tests/test_eval.py::test_merchant[receipt-03.png] PASSED                 [ 52%]
+tests/test_eval.py::test_merchant[receipt-04.png] PASSED                 [ 56%]
+tests/test_eval.py::test_merchant[receipt-05.png] PASSED                 [ 60%]
+tests/test_eval.py::test_date[receipt-01.png] PASSED                     [ 64%]
+tests/test_eval.py::test_date[receipt-02.png] PASSED                     [ 68%]
+tests/test_eval.py::test_date[receipt-03.png] PASSED                     [ 72%]
+tests/test_eval.py::test_date[receipt-04.png] PASSED                     [ 76%]
+tests/test_eval.py::test_date[receipt-05.png] PASSED                     [ 80%]
+tests/test_eval.py::test_checker[receipt-01.png] PASSED                  [ 84%]
+tests/test_eval.py::test_checker[receipt-02.png] PASSED                  [ 88%]
+tests/test_eval.py::test_checker[receipt-03.png] PASSED                  [ 92%]
+tests/test_eval.py::test_checker[receipt-04.png] PASSED                  [ 96%]
+tests/test_eval.py::test_checker[receipt-05.png] PASSED                  [100%]
+
+====================== 25 passed, 30 deselected in 7.80s =======================

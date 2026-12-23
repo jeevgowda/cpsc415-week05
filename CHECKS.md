@@ -103,14 +103,50 @@ the hook's message if it fired, and restore the key with
 
 ## Lab step 5: my own receipts
 
-**Not done yet.**
+**Not done.** I did not photograph receipts of my own, so `my-receipts/`
+does not exist.
+
+### Extra: five downloaded sample receipts (not my photographs)
+
+Instead, I tested five sample receipts I found online, in
+[`found-receipts/`](found-receipts/). They are **not my own photographs** and do
+not satisfy step 5. Their `expected.json` was read from the images by Claude
+Code, not written by me; see [`found-receipts/README.md`](found-receipts/README.md).
+Runs: [minimax](runs/eval-found-receipts-minimax-m3-20261223-060204.txt) · [mimo](runs/eval-found-receipts-mimo-v2.6-flash-20261223-060220.txt).
+
+| Receipt | minimax-m3 | tokens in / out | mimo-v2.6-flash | tokens in / out |
+|---|---|---|---|---|
+| found-01 Starbucks | all ok | 741 / 289 | **date FAIL**: `null` for "09/27/26" | 468 / 153 |
+| found-02 Target | all ok | 741 / 400 | all ok | 482 / 256 |
+| found-03 Walmart | all ok | 1,286 / 221 | all ok | 864 / 118 |
+| found-04 Mikey's (£, decimal commas, service charge) | all ok | 1,529 / 457 | **checker FAIL**: "subtotal 58.00 - discount 0.00 + tax 0.00 = 58.00 but total is 63.80 (off by 5.80)" | 1,048 / 294 |
+| found-05 Riverdale Market | **checker FAIL**: "items add up to 17.51 but subtotal is 16.51 (off by 1.00)" | 1,421 / 718 | **checker FAIL**: same report | 956 / 392 |
+| **Total** | 4/5, $0.00385 | 5,718 / 2,085 | 2/5, $0.00071 | 3,818 / 1,213 |
+
+What each failure is:
+- **Riverdale (both models): the checker caught a receipt that is itself
+  wrong.** I added up its seven items: they come to $17.51, but the receipt
+  prints a subtotal of $16.51. Both models read the printed numbers faithfully,
+  and the checker reported the $1.00 discrepancy instead of trusting them.
+  This is the checker doing its job, not a misread.
+- **Starbucks date (mimo): model misread.** The receipt prints "09/27/26".
+  minimax returned 2026-09-27; mimo returned `null`, though it read the same
+  two-digit-year format correctly on course receipt 04 ("10/04/26"). My
+  instruction "null if the year is not printed" may have pushed it toward
+  `null`.
+- **Mikey's (mimo): spec ambiguity.** The receipt adds a 10% "Service Charge"
+  of £5.80, which is neither tax nor discount, and my spec has no field for it.
+  minimax put it in `tax`, so the arithmetic worked; mimo put it nowhere, so the
+  checker reported the total off by 5.80. Both read the decimal commas
+  ("58,00") correctly.
 
 ## Cost
 
 From the usage each reply reported: minimax $0.00285, mimo $0.00064, and mimo
-with reasoning on $0.00117. The live pytest run on minimax didn't print its
+with reasoning on $0.00117, and the found receipts $0.00385 (minimax) and
+$0.00071 (mimo). The live pytest run on minimax didn't print its
 cost; it made the same 5 calls as the minimax eval, so it was probably about
-$0.003. **About $0.007 in total.**
+$0.003. **About $0.012 in total.**
 
 ## The October checks
 

@@ -61,7 +61,15 @@ cost about a quarter as much. Per-receipt numbers are in
 
 ## My own receipts
 
-**Not done yet.**
+**Not done.** I did not photograph receipts of my own. Instead, I tested five
+**sample receipts found online** (in `found-receipts/`, labeled as not my
+photographs, with expected values read by the agent). minimax read 4/5 and
+mimo 2/5. The most useful result: one sample receipt is itself wrong (its
+items add up to $17.51, but it prints a subtotal of $16.51), and the checker
+reported the $1.00 discrepancy on both models instead of trusting the printed
+number. mimo also returned no date for "09/27/26" (a misread) and dropped a
+restaurant's service charge, which my spec has no field for. Details are in
+[CHECKS.md](CHECKS.md).
 
 ## Code I can explain
 
@@ -110,7 +118,7 @@ to the server succeeds. None of that exists in a unit test.
   with my correction (the discount sign), and the plan with my two questions,
   each before the next step. Step 4 is mine (see above).
 - **The app's own model calls:** `minimax/minimax-m3` and
-  `xiaomi/mimo-v2.6-flash` through OpenRouter, about $0.007 in total.
+  `xiaomi/mimo-v2.6-flash` through OpenRouter, about $0.012 in total.
 - **October submission:** still at the `week05-submitted` tag. Prof. Kousen
   found that it met no row of the rubric: the receipts were missing, the hook
   was a stub, the eval made no calls, the tests didn't import the code, and its

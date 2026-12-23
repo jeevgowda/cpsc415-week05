@@ -1,0 +1,15 @@
+Model: xiaomi/mimo-v2.6-flash (reasoning off), folder: found-receipts
+5 model calls
+
+receipt          merchant date   items  total  checker     in   out  finish
+---------------------------------------------------------------------------
+found-01-starbucks.jpg ok       FAIL   ok     ok     ok         468   153  stop
+found-02-target.jpg ok       ok     ok     ok     ok         482   256  stop
+found-03-walmart.jpg ok       ok     ok     ok     ok         864   118  stop
+found-04-mikeys.jpg ok       ok     ok     ok     FAIL      1048   294  stop
+found-05-riverdale.jpg ok       ok     ok     ok     FAIL       956   392  stop
+
+found-01-starbucks.jpg date: got None, expected '2026-09-27'
+found-04-mikeys.jpg checker: got ['subtotal 58.00 - discount 0.00 + tax 0.00 = 58.00 but total is 63.80 (off by 5.80)'], expected []
+found-05-riverdale.jpg checker: got ['items add up to 17.51 but subtotal is 16.51 (off by 1.00)'], expected []
+Summary: 2/5 receipts fully correct; 3818 tokens in, 1213 out, $0.00071

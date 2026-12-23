@@ -1,0 +1,450 @@
+[
+  {
+    "image": "found-01-starbucks.jpg",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "receipt": {
+      "merchant": "STARBUCKS",
+      "date": null,
+      "items": [
+        {
+          "name": "Grande Iced Coffee",
+          "quantity": 1,
+          "unit_price": 4.95,
+          "line_total": 4.95
+        },
+        {
+          "name": "Blueberry Muffin",
+          "quantity": 1,
+          "unit_price": 4.25,
+          "line_total": 4.25
+        }
+      ],
+      "subtotal": 9.2,
+      "discount": null,
+      "tax": 0.71,
+      "total": 9.91
+    },
+    "fields": {
+      "merchant": [
+        true,
+        "STARBUCKS",
+        "Starbucks"
+      ],
+      "date": [
+        false,
+        null,
+        "2026-09-27"
+      ],
+      "items": [
+        true,
+        2,
+        2
+      ],
+      "total": [
+        true,
+        9.91,
+        9.91
+      ],
+      "checker": [
+        true,
+        [],
+        []
+      ]
+    },
+    "error": null,
+    "usage": {
+      "prompt_tokens": 468,
+      "completion_tokens": 153,
+      "total_tokens": 621,
+      "cost": 8.17416e-05,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 8.17416e-05,
+        "upstream_inference_prompt_cost": 4.31856e-05,
+        "upstream_inference_completions_cost": 3.8556e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "image": "found-02-target.jpg",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "receipt": {
+      "merchant": "target",
+      "date": "2026-09-27",
+      "items": [
+        {
+          "name": "T-SHIRT (M)",
+          "quantity": 1,
+          "unit_price": 12.0,
+          "line_total": 12.0
+        },
+        {
+          "name": "JEANS (M)",
+          "quantity": 1,
+          "unit_price": 29.99,
+          "line_total": 29.99
+        },
+        {
+          "name": "SOCKS 3PK",
+          "quantity": 1,
+          "unit_price": 8.99,
+          "line_total": 8.99
+        },
+        {
+          "name": "WATER BOTTLE",
+          "quantity": 1,
+          "unit_price": 14.99,
+          "line_total": 14.99
+        }
+      ],
+      "subtotal": 65.97,
+      "discount": null,
+      "tax": 5.44,
+      "total": 71.41
+    },
+    "fields": {
+      "merchant": [
+        true,
+        "target",
+        "Target"
+      ],
+      "date": [
+        true,
+        "2026-09-27",
+        "2026-09-27"
+      ],
+      "items": [
+        true,
+        4,
+        4
+      ],
+      "total": [
+        true,
+        71.41,
+        71.41
+      ],
+      "checker": [
+        true,
+        [],
+        []
+      ]
+    },
+    "error": null,
+    "usage": {
+      "prompt_tokens": 482,
+      "completion_tokens": 256,
+      "total_tokens": 738,
+      "cost": 0.0001094616,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001094616,
+        "upstream_inference_prompt_cost": 4.49496e-05,
+        "upstream_inference_completions_cost": 6.4512e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "image": "found-03-walmart.jpg",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "receipt": {
+      "merchant": "Walmart",
+      "date": "2026-11-05",
+      "items": [
+        {
+          "name": "Pizza",
+          "quantity": 1,
+          "unit_price": 20.0,
+          "line_total": 20.0
+        }
+      ],
+      "subtotal": 20.0,
+      "discount": null,
+      "tax": 1.55,
+      "total": 21.55
+    },
+    "fields": {
+      "merchant": [
+        true,
+        "Walmart",
+        "Walmart"
+      ],
+      "date": [
+        true,
+        "2026-11-05",
+        "2026-11-05"
+      ],
+      "items": [
+        true,
+        1,
+        1
+      ],
+      "total": [
+        true,
+        21.55,
+        21.55
+      ],
+      "checker": [
+        true,
+        [],
+        []
+      ]
+    },
+    "error": null,
+    "usage": {
+      "prompt_tokens": 864,
+      "completion_tokens": 118,
+      "total_tokens": 982,
+      "cost": 0.0001228176,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001228176,
+        "upstream_inference_prompt_cost": 9.30816e-05,
+        "upstream_inference_completions_cost": 2.9736e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "image": "found-04-mikeys.jpg",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "receipt": {
+      "merchant": "MIKEY'S ITALIAN RESTAURANT",
+      "date": "2024-04-24",
+      "items": [
+        {
+          "name": "Minestrone",
+          "quantity": 1,
+          "unit_price": 6.0,
+          "line_total": 6.0
+        },
+        {
+          "name": "Lasagna",
+          "quantity": 1,
+          "unit_price": 15.0,
+          "line_total": 15.0
+        },
+        {
+          "name": "Margherita",
+          "quantity": 1,
+          "unit_price": 11.0,
+          "line_total": 11.0
+        },
+        {
+          "name": "Tiramisu",
+          "quantity": 1,
+          "unit_price": 7.0,
+          "line_total": 7.0
+        },
+        {
+          "name": "House Red",
+          "quantity": 1,
+          "unit_price": 19.0,
+          "line_total": 19.0
+        }
+      ],
+      "subtotal": 58.0,
+      "discount": null,
+      "tax": null,
+      "total": 63.8
+    },
+    "fields": {
+      "merchant": [
+        true,
+        "MIKEY'S ITALIAN RESTAURANT",
+        "Mikey's Italian Restaurant"
+      ],
+      "date": [
+        true,
+        "2024-04-24",
+        "2024-04-24"
+      ],
+      "items": [
+        true,
+        5,
+        5
+      ],
+      "total": [
+        true,
+        63.8,
+        63.8
+      ],
+      "checker": [
+        false,
+        [
+          "subtotal 58.00 - discount 0.00 + tax 0.00 = 58.00 but total is 63.80 (off by 5.80)"
+        ],
+        []
+      ]
+    },
+    "error": null,
+    "usage": {
+      "prompt_tokens": 1048,
+      "completion_tokens": 294,
+      "total_tokens": 1342,
+      "cost": 0.0001903536,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0001903536,
+        "upstream_inference_prompt_cost": 0.0001162656,
+        "upstream_inference_completions_cost": 7.4088e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "finish_reason": "stop"
+  },
+  {
+    "image": "found-05-riverdale.jpg",
+    "model": "xiaomi/mimo-v2.6-flash",
+    "receipt": {
+      "merchant": "RIVERDALE MARKET",
+      "date": "2025-04-26",
+      "items": [
+        {
+          "name": "Bananas (1 lb)",
+          "quantity": 1,
+          "unit_price": 0.59,
+          "line_total": 0.59
+        },
+        {
+          "name": "Whole Milk (1 gal)",
+          "quantity": 1,
+          "unit_price": 3.49,
+          "line_total": 3.49
+        },
+        {
+          "name": "Large Eggs (12 ct)",
+          "quantity": 1,
+          "unit_price": 2.99,
+          "line_total": 2.99
+        },
+        {
+          "name": "Bread (White)",
+          "quantity": 1,
+          "unit_price": 1.99,
+          "line_total": 1.99
+        },
+        {
+          "name": "Chicken Breast (1 lb)",
+          "quantity": 1,
+          "unit_price": 5.47,
+          "line_total": 5.47
+        },
+        {
+          "name": "Lettuce (Head)",
+          "quantity": 1,
+          "unit_price": 1.29,
+          "line_total": 1.29
+        },
+        {
+          "name": "Tomato (Roma, 1 lb)",
+          "quantity": 1,
+          "unit_price": 1.69,
+          "line_total": 1.69
+        }
+      ],
+      "subtotal": 16.51,
+      "discount": null,
+      "tax": 1.24,
+      "total": 17.75
+    },
+    "fields": {
+      "merchant": [
+        true,
+        "RIVERDALE MARKET",
+        "Riverdale Market"
+      ],
+      "date": [
+        true,
+        "2025-04-26",
+        "2025-04-26"
+      ],
+      "items": [
+        true,
+        7,
+        7
+      ],
+      "total": [
+        true,
+        17.75,
+        17.75
+      ],
+      "checker": [
+        false,
+        [
+          "items add up to 17.51 but subtotal is 16.51 (off by 1.00)"
+        ],
+        []
+      ]
+    },
+    "error": null,
+    "usage": {
+      "prompt_tokens": 956,
+      "completion_tokens": 392,
+      "total_tokens": 1348,
+      "cost": 0.0002034576,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 128,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0002034576,
+        "upstream_inference_prompt_cost": 0.0001046736,
+        "upstream_inference_completions_cost": 9.8784e-05
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "finish_reason": "stop"
+  }
+]

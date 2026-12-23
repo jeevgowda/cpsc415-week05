@@ -1,0 +1,13 @@
+Model: minimax/minimax-m3 (reasoning on), folder: found-receipts
+5 model calls
+
+receipt          merchant date   items  total  checker     in   out  finish
+---------------------------------------------------------------------------
+found-01-starbucks.jpg ok       ok     ok     ok     ok         741   289  stop
+found-02-target.jpg ok       ok     ok     ok     ok         741   400  stop
+found-03-walmart.jpg ok       ok     ok     ok     ok        1286   221  stop
+found-04-mikeys.jpg ok       ok     ok     ok     ok        1529   457  stop
+found-05-riverdale.jpg ok       ok     ok     ok     FAIL      1421   718  stop
+
+found-05-riverdale.jpg checker: got ['items add up to 17.51 but subtotal is 16.51 (off by 1.00)'], expected []
+Summary: 4/5 receipts fully correct; 5718 tokens in, 2085 out, $0.00385

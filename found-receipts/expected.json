@@ -1,0 +1,7 @@
+{
+  "found-01-starbucks.jpg": {"merchant": "Starbucks", "date": "2026-09-27", "items": 2, "total": 9.91},
+  "found-02-target.jpg": {"merchant": "Target", "date": "2026-09-27", "items": 4, "total": 71.41},
+  "found-03-walmart.jpg": {"merchant": "Walmart", "date": "2026-11-05", "items": 1, "total": 21.55},
+  "found-04-mikeys.jpg": {"merchant": "Mikey's Italian Restaurant", "date": "2024-04-24", "items": 5, "total": 63.80},
+  "found-05-riverdale.jpg": {"merchant": "Riverdale Market", "date": "2025-04-26", "items": 7, "total": 17.75}
+}

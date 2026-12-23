@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.9, pytest-9.2.0, pluggy-1.7.0 -- ~/cpsc415/cpsc415-week05/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: ~/cpsc415/cpsc415-week05
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_reader.py _____________________
+ImportError while importing test module '~/cpsc415/cpsc415-week05/tests/test_reader.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+../../miniconda3/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_reader.py:10: in <module>
+    from reader import ReadError, build_request, parse_reply
+E   ModuleNotFoundError: No module named 'reader'
+=========================== short test summary info ============================
+ERROR tests/test_reader.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.08s ===============================

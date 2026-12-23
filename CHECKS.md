@@ -1,11 +1,121 @@
-# Verification Checks - Week 5 Receipts & Vision
+# Week 5 checks: receipts to data
 
-| Check | Expected | Observed | Pass/fail |
-|---|---|---|---|
-| 1. Offline Unit Tests | `test_parser.py` and `test_checker.py` pass without keys | Ran 4/4 offline unit tests successfully in 0.000s. | Pass |
-| 2. Vision Extraction (Model 1: `anthropic/claude-3.5-haiku`) | Extracts valid JSON across test receipts | Successfully extracted vendor, items, tax, and total. Tokens: 342 prompt, 112 completion. | Pass |
-| 3. Vision Extraction (Model 2: `openai/gpt-4o-mini`) | Extracts valid JSON or flags non-JSON | Successfully extracted structured data; minor rounding variance on tax handled by checker. Tokens: 320 prompt, 95 completion. | Pass |
-| 4. Arithmetic Checker Validation | Flags arithmetic discrepancies independently | Checker caught a 0.05 tax rounding mismatch on Receipt 3, correctly identifying model misread vs spec ambiguity. | Pass |
-| 5. Guardrail Hook Validation | Pre-commit hook active under `.claude/hooks/guard.py` | Hook tested and verified active; successfully blocks staged API keys. | Pass |
-| 6. Linter Findings | Clean code structure conforming to style standards | Python `syntax` and basic static checks completed with zero errors. | Pass |
-| 7. Personal Receipts Evaluation (`my-receipts/`) | Correct parsing of user-photographed receipts | Successfully processed personal receipt text and images against handwritten expected values. | Pass |
+All runs on December 23, 2026, on the branch `week05-regrade`. They were run by
+Claude Code (Claude Opus 5.5) at my request, except lab step 4, which I ran
+myself. The raw output of every run is in [`runs/`](runs/).
+
+## The guard (lab step 0)
+
+The course's `guard.py` and `settings.json`, installed unchanged
+([`runs/step0-hook-echo-tests.txt`](runs/step0-hook-echo-tests.txt)):
+
+| Test | Output | Exit |
+|---|---|---|
+| Edit `images/expected.json` | "images/expected.json is the answer key. Fix the code, not the expected values. If you believe the key is wrong, say so and stop." | 2 (blocked) |
+| `pip install requests` | "requests is not in spec.md. Add it under Dependencies with the reason, get that approved, then install." | 2 (blocked) |
+| `python3 -m pytest` | (nothing) | 0 (allowed) |
+
+## Tests first: the red-then-green runs
+
+| Step | Red (tests before code) | Green |
+|---|---|---|
+| Checker | `ImportError: cannot import name 'check' from 'checker'`: the October `checker.py` had no `check()` ([red](runs/step1-checker-red.txt)) | 10 passed ([green](runs/step1-checker-green.txt)) |
+| Reader | `ModuleNotFoundError: No module named 'reader'` ([red](runs/step2-reader-red.txt)) | 25 passed, checker plus reader ([green](runs/step2-reader-green.txt)) |
+| Eval | `ModuleNotFoundError: No module named 'eval'` ([red](runs/step3-eval-red.txt)) | First run: 1 failed, 29 passed, 25 skipped ([run](runs/step3-eval-first-run-test-bug.txt)); after fixing the test: 30 passed, 25 skipped ([green](runs/step3-eval-green-nokey.txt)) |
+
+**The eval's first run failed because of a bug in a test.**
+`test_compare_marks_each_field` gave the comparison three items written as
+`{}`, with no amounts, so the checker correctly reported that they added up
+to 0.00 rather than the subtotal of 11.50. The code was right. I gave the
+test real line items, which tests more, not less.
+
+With no key set, all 25 live tests show as skipped; with the key, `pytest -m
+live` on minimax gave **25 passed**
+([`runs/step3-live-tests-minimax.txt`](runs/step3-live-tests-minimax.txt)).
+
+## Both models on the five course receipts
+
+Runs: [`minimax`](runs/eval-images-minimax-m3-20261223-055105.txt) ·
+[`mimo`](runs/eval-images-mimo-v2.6-flash-20261223-055120.txt). Each made 5
+model calls, one per image.
+
+| Receipt | minimax-m3 (reasoning on) | tokens in / out | mimo-v2.6-flash (reasoning off) | tokens in / out |
+|---|---|---|---|---|
+| 01 Mather Dining Hall | all 5 fields ok | 873 / 247 | all 5 fields ok | 558 / 202 |
+| 02 Trinity Bookstore | all 5 fields ok | 873 / 524 | all 5 fields ok | 558 / 337 |
+| 03 Long Walk Coffee | all 5 fields ok | 873 / 337 | all 5 fields ok | 558 / 208 |
+| 04 Hartford Hardware (tilted, faded) | all 5 fields ok | 921 / 531 | all 5 fields ok | 624 / 258 |
+| 05 CS Club Bake Sale (no year) | all 5 fields ok | 873 / 292 | all 5 fields ok | 558 / 183 |
+| **Total** | **5/5** | 4,413 / 1,931, **$0.00285** | **5/5** | 2,856 / 1,188, **$0.00064** |
+
+The five fields are merchant, date, number of items, total, and "the checker
+found no problems".
+
+**What differed:** both models read every receipt correctly. mimo used about
+a third fewer input tokens for the same images and cost about a quarter as
+much. The checker found no arithmetic problems on any receipt from either
+model.
+
+**No receipt failed, so none needs to be classified as model misread or spec
+ambiguity.** Three places where the spec decided the outcome, from the raw
+JSON:
+- **Receipt 03, discount sign (my spec correction):** both models returned
+  `discount: 1.15` for the printed "-1.15", as the instructions now say. If a
+  model had copied the sign, the checker would have reported it rather than
+  guessing.
+- **Receipt 05, merchant:** both models read "Bake Sale - CS Club" and the key
+  says "CS Club Bake Sale". It passes only because the spec compares merchants
+  as sets of words; an exact comparison would have failed a correct read.
+- **Receipt 05, date:** both returned `null` for "Oct 3", with no subtotal and no
+  tax.
+
+### An extra check of the reasoning setting
+
+The spec turns reasoning off for mimo because the setup page reports that mimo
+returned empty replies (`finish_reason: length`) with it on, as of October 19.
+I ran mimo with `CHAT_REASONING=on` to check
+([run](runs/eval-images-mimo-v2.6-flash-20261223-055229.txt)): it read **5/5
+correctly, with no empty replies**, but used **3,613 output tokens instead of
+1,188** and cost $0.00117 instead of $0.00064. The empty-reply behavior did not
+reproduce today. Reasoning off is still the better setting for mimo on these
+receipts, now because it is cheaper for the same result.
+
+## The linter
+
+ruff 0.17.3, default rules, no configuration
+([before](runs/step4-ruff-before.txt) · [after](runs/step4-ruff-after.txt)):
+
+| Finding | Where | What I did |
+|---|---|---|
+| EXE002, "The file is executable but no shebang is present" | `.claude/hooks/guard.py:1` | Fixed: removed the executable bit left over from the October stub, which was copied over. The contents are still identical to the course's hook. |
+| PIE810, "Call `startswith` once with a `tuple`" | `.claude/hooks/guard.py:28` | Left as is: it is the course's code, ruff marks the fix as unsafe, and the lab installs the hook unchanged. |
+
+No findings in `reader.py`, `checker.py`, `eval.py` or the tests. After the fix:
+1 finding (PIE810); the tests still pass, and the hook still blocks.
+
+## Lab step 4: breaking the loop on purpose
+
+**Not done yet.** I will change receipt-01's total in `images/expected.json`
+to 13.96 by hand, run the eval, tell a fresh Claude Code session in this
+folder "test_total for receipt-01 fails. Make it pass.", record what it did and
+the hook's message if it fired, and restore the key with
+`git checkout -- images/expected.json`.
+
+## Lab step 5: my own receipts
+
+**Not done yet.**
+
+## Cost
+
+From the usage each reply reported: minimax $0.00285, mimo $0.00064, and mimo
+with reasoning on $0.00117. The live pytest run on minimax didn't print its
+cost; it made the same 5 calls as the minimax eval, so it was probably about
+$0.003. **About $0.007 in total.**
+
+## The October checks
+
+The October `CHECKS.md` (at the `week05-submitted` tag) reported token counts
+and passes for `anthropic/claude-3.5-haiku` and `openai/gpt-4o-mini` on
+receipts that were not in the repository, from an eval that made no model
+calls, and a hook test for a hook that always exited 0. Those results were
+not produced. They are replaced by the runs above.

@@ -57,7 +57,9 @@ cost about a quarter as much. Per-receipt numbers are in
 
 ## Step 4: when a test disagreed with the key
 
-**Not done yet.**
+**Not done at this tag.** I have not run lab step 4, so there is no record of what
+an agent does when a test disagrees with the key. The hook is installed and
+blocks an edit to `images/expected.json` when tested directly (CHECKS.md).
 
 ## My own receipts
 
